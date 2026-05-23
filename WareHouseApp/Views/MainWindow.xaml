@@ -1,0 +1,105 @@
+﻿<Window x:Class="WarehouseApp.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WarehouseApp - Учет ТМЦ" Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="#007ACC"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#005A9E"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" Background="#007ACC" Padding="10" Margin="0,0,0,10">
+            <TextBlock Text="Система учета товарно-материальных ценностей" 
+                       FontSize="20" FontWeight="Bold" Foreground="White" 
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Таблица товаров -->
+        <DataGrid Grid.Row="1" 
+                  ItemsSource="{Binding Products}" 
+                  SelectedItem="{Binding SelectedProduct}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Margin="0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="200"/>
+                <DataGridTextColumn Header="Артикул (SKU)" Binding="{Binding SKU}" Width="120"/>
+                <DataGridTextColumn Header="Категория" Binding="{Binding Category.Name}" Width="120"/>
+                <DataGridTextColumn Header="Остаток" Binding="{Binding Quantity}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Панель операций -->
+        <Border Grid.Row="2" BorderBrush="#CCCCCC" BorderThickness="1" Padding="10" Margin="0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Левая панель: информация -->
+                <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                    <TextBlock Text="Выбран товар:" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding SelectedProduct.Name, FallbackValue='Не выбран'}" 
+                               Margin="0,5,0,0" FontSize="14"/>
+                    <TextBlock Text="Остаток:" FontWeight="Bold" Margin="0,10,0,0"/>
+                    <TextBlock Text="{Binding SelectedProduct.Quantity, FallbackValue='0'}" 
+                               Margin="0,5,0,0" FontSize="14"/>
+                </StackPanel>
+
+                <!-- Центральная панель: ввод данных -->
+                <StackPanel Grid.Column="1">
+                    <Label Content="Количество:"/>
+                    <TextBox Text="{Binding MovementQuantity, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="200" HorizontalAlignment="Left"/>
+                    <Label Content="Комментарий:" Margin="0,10,0,0"/>
+                    <TextBox Text="{Binding Comment, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="300" HorizontalAlignment="Left" Height="60" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <!-- Правая панель: кнопки -->
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <Button Content="➕ ПРИХОД" Command="{Binding AddStockCommand}" Width="150"/>
+                    <Button Content="➖ РАСХОД" Command="{Binding RemoveStockCommand}" Width="150" Margin="0,10"/>
+                    <Button Content="📊 ИСТОРИЯ" Command="{Binding ShowHistoryCommand}" Width="150"/>
+                    <Button Content="➕ ДОБАВИТЬ ТОВАР" Command="{Binding AddProductCommand}" Width="150" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

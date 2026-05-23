@@ -1,0 +1,69 @@
+<Window x:Class="WarehouseApp.Views.AddProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление товара" Height="450" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+	<Grid Margin="20">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+
+		<TextBlock Grid.Row="0" Text="➕ Новый товар" FontSize="20" FontWeight="Bold"
+                   Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+		<!-- Поле Наименование -->
+		<Label Grid.Row="1" Content="Наименование:" FontSize="14" FontWeight="SemiBold" Margin="0,5"/>
+		<TextBox Grid.Row="2" x:Name="txtName" Margin="0,0,0,15"
+                 Height="30" FontSize="14" Padding="5"/>
+
+		<!-- Поле Артикул SKU -->
+		<Label Grid.Row="3" Content="Артикул (SKU):" FontSize="14" FontWeight="SemiBold" Margin="0,5"/>
+		<TextBox Grid.Row="4" x:Name="txtSKU" Margin="0,0,0,15"
+                 Height="30" FontSize="14" Padding="5"/>
+
+		<!-- Категория -->
+		<Label Grid.Row="5" Content="Категория:" FontSize="14" FontWeight="SemiBold" Margin="0,5"/>
+		<ComboBox Grid.Row="6" x:Name="cmbCategory"
+				  Height="35"
+				  FontSize="14"
+				  Margin="0,0,0,15"
+				  DisplayMemberPath="Name"
+				  IsEnabled="True"
+				  IsReadOnly="False"
+				  IsHitTestVisible="True"
+				  Background="White"
+				  VerticalContentAlignment="Center">
+			<ComboBox.ItemContainerStyle>
+				<Style TargetType="ComboBoxItem">
+					<Setter Property="Height" Value="30"/>
+					<Setter Property="Padding" Value="5"/>
+				</Style>
+			</ComboBox.ItemContainerStyle>
+		</ComboBox>
+
+		<!-- Кнопки -->
+		<StackPanel Grid.Row="7" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,20,0,0">
+			<Button Content="✅ Добавить" Click="BtnOk_Click"
+                    Width="100" Height="35" Margin="5"
+                    Background="#4CAF50" Foreground="White"
+                    FontSize="14" Cursor="Hand"/>
+			<Button Content="❌ Отмена" Click="BtnCancel_Click"
+                    Width="100" Height="35" Margin="5"
+                    Background="#f44336" Foreground="White"
+                    FontSize="14" Cursor="Hand"/>
+		</StackPanel>
+
+		<!-- Подсказка -->
+		<TextBlock Grid.Row="5" Text="* Все поля обязательны для заполнения"
+                   FontSize="11" Foreground="Gray" Margin="0,33,0,15" Grid.RowSpan="2"/>
+	</Grid>
+</Window>
